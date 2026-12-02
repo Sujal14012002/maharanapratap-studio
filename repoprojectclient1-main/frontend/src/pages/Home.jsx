@@ -68,11 +68,16 @@ export default function Home() {
       {studio?.aboutContent && (
         <section className="section-wrapper">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
-            {studio?.aboutImageUrl && (
-              <div className="rounded-md overflow-hidden aspect-[4/3] bg-charcoal-lighter">
-                <img src={mediaUrl(studio.aboutImageUrl)} alt={studio?.aboutTitle || "About the studio"} loading="lazy" className="h-full w-full object-cover" />
-              </div>
-            )}
+          {studio?.aboutImageUrl && (
+  <div className="rounded-md overflow-hidden bg-charcoal-lighter flex items-center justify-center">
+    <img
+      src={mediaUrl(studio.aboutImageUrl)}
+      alt={studio?.aboutTitle || "About the studio"}
+      loading="lazy"
+      className="w-full h-auto max-h-[85vh] object-contain"
+    />
+  </div>
+)}
             <div className={`min-w-0 ${studio?.aboutImageUrl ? "" : "md:col-span-2 max-w-3xl mx-auto text-center"}`}>
               <span className="text-gold text-xs tracking-[0.3em] mb-3 block">OUR STORY</span>
               <h2 className="section-heading mb-5">{studio?.aboutTitle || "About the Studio"}</h2>
