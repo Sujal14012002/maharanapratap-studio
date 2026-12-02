@@ -24,9 +24,11 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
 
   if (!photo) return null;
 
+  const description = (photo.description || "").trim();
+
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+      className="fixed inset-0 z-[100] bg-black/95 flex flex-col"
       style={{ height: "100dvh" }}
       onClick={onClose}
     >
@@ -39,47 +41,56 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
         &times;
       </button>
 
-      {/* Previous */}
-      <button
-        className="absolute left-1 md:left-6 z-20 h-12 w-12 flex items-center justify-center rounded-full bg-black/40 text-ivory/80 hover:text-gold text-4xl"
-        onClick={(e) => {
-          e.stopPropagation();
-          onNavigate((index - 1 + photos.length) % photos.length);
-        }}
-        aria-label="Previous"
-      >
-        &#8249;
-      </button>
+      {/* Image area (takes all remaining height) */}
+      <div className="relative flex-1 min-h-0 flex items-center justify-center p-2 sm:p-4">
+        <button
+          className="absolute left-1 md:left-6 z-20 h-12 w-12 flex items-center justify-center rounded-full bg-black/40 text-ivory/80 hover:text-gold text-4xl"
+          onClick={(e) => {
+            e.stopPropagation();
+            onNavigate((index - 1 + photos.length) % photos.length);
+          }}
+          aria-label="Previous"
+        >
+          &#8249;
+        </button>
 
-      {/* Full-screen image */}
-      <img
-        src={mediaUrl(photo.imageUrl)}
-        alt={photo.title}
+        <img
+          src={mediaUrl(photo.imageUrl)}
+          alt={photo.title}
+          onClick={(e) => e.stopPropagation()}
+          className="max-w-full max-h-full w-auto h-auto object-contain select-none"
+        />
+
+        <button
+          className="absolute right-1 md:right-6 z-20 h-12 w-12 flex items-center justify-center rounded-full bg-black/40 text-ivory/80 hover:text-gold text-4xl"
+          onClick={(e) => {
+            e.stopPropagation();
+            onNavigate((index + 1) % photos.length);
+          }}
+          aria-label="Next"
+        >
+          &#8250;
+        </button>
+      </div>
+
+      {/* Caption: title, category, description (scrolls if long) */}
+      <div
+        className="shrink-0 bg-black/90 border-t border-white/10 px-4 py-3 sm:py-4 text-center max-h-[38vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
-        className="max-w-full max-h-full w-auto h-auto object-contain select-none"
-        style={{ maxHeight: "100dvh", maxWidth: "100vw" }}
-      />
-
-      {/* Caption overlay at the bottom */}
-      <div className="absolute bottom-0 left-0 right-0 z-10 px-4 pb-4 pt-10 text-center bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
-        <p className="font-display text-lg md:text-xl text-ivory">{photo.title}</p>
+      >
+        <p className="font-display text-lg sm:text-xl text-ivory break-words">{photo.title}</p>
         <p className="text-gold text-xs tracking-widest mt-1">{photo.category}</p>
-        <p className="text-ivory/40 text-[11px] mt-1">
+
+        {description && (
+          <p className="text-ivory/70 text-sm sm:text-base leading-relaxed mt-3 max-w-3xl mx-auto whitespace-pre-line break-words">
+            {description}
+          </p>
+        )}
+
+        <p className="text-ivory/40 text-[11px] mt-2">
           {index + 1} / {photos.length}
         </p>
       </div>
-
-      {/* Next */}
-      <button
-        className="absolute right-1 md:right-6 z-20 h-12 w-12 flex items-center justify-center rounded-full bg-black/40 text-ivory/80 hover:text-gold text-4xl"
-        onClick={(e) => {
-          e.stopPropagation();
-          onNavigate((index + 1) % photos.length);
-        }}
-        aria-label="Next"
-      >
-        &#8250;
-      </button>
     </div>
   );
 }
