@@ -26,19 +26,22 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-charcoal/97 flex items-center justify-center px-4"
+      className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+      style={{ height: "100dvh" }}
       onClick={onClose}
     >
+      {/* Close */}
       <button
-        className="absolute top-4 right-4 md:top-6 md:right-6 z-10 text-ivory/70 hover:text-gold text-3xl leading-none"
+        className="absolute top-3 right-3 md:top-5 md:right-6 z-20 h-11 w-11 flex items-center justify-center rounded-full bg-black/50 text-ivory/80 hover:text-gold text-3xl leading-none"
         onClick={onClose}
         aria-label="Close"
       >
         &times;
       </button>
 
+      {/* Previous */}
       <button
-        className="absolute left-1 md:left-8 z-10 text-ivory/60 hover:text-gold text-4xl px-2"
+        className="absolute left-1 md:left-6 z-20 h-12 w-12 flex items-center justify-center rounded-full bg-black/40 text-ivory/80 hover:text-gold text-4xl"
         onClick={(e) => {
           e.stopPropagation();
           onNavigate((index - 1 + photos.length) % photos.length);
@@ -48,23 +51,27 @@ export default function Lightbox({ photos, index, onClose, onNavigate }) {
         &#8249;
       </button>
 
-      <div
-        className="max-w-4xl w-full flex flex-col items-center gap-4"
+      {/* Full-screen image */}
+      <img
+        src={mediaUrl(photo.imageUrl)}
+        alt={photo.title}
         onClick={(e) => e.stopPropagation()}
-      >
-        <img
-          src={mediaUrl(photo.imageUrl)}
-          alt={photo.title}
-          className="max-h-[70vh] max-w-full w-auto object-contain rounded-sm shadow-2xl"
-        />
-        <div className="text-center">
-          <p className="font-display text-xl text-ivory">{photo.title}</p>
-          <p className="text-gold text-xs tracking-widest mt-1">{photo.category}</p>
-        </div>
+        className="max-w-full max-h-full w-auto h-auto object-contain select-none"
+        style={{ maxHeight: "100dvh", maxWidth: "100vw" }}
+      />
+
+      {/* Caption overlay at the bottom */}
+      <div className="absolute bottom-0 left-0 right-0 z-10 px-4 pb-4 pt-10 text-center bg-gradient-to-t from-black/80 to-transparent pointer-events-none">
+        <p className="font-display text-lg md:text-xl text-ivory">{photo.title}</p>
+        <p className="text-gold text-xs tracking-widest mt-1">{photo.category}</p>
+        <p className="text-ivory/40 text-[11px] mt-1">
+          {index + 1} / {photos.length}
+        </p>
       </div>
 
+      {/* Next */}
       <button
-        className="absolute right-1 md:right-8 z-10 text-ivory/60 hover:text-gold text-4xl px-2"
+        className="absolute right-1 md:right-6 z-20 h-12 w-12 flex items-center justify-center rounded-full bg-black/40 text-ivory/80 hover:text-gold text-4xl"
         onClick={(e) => {
           e.stopPropagation();
           onNavigate((index + 1) % photos.length);

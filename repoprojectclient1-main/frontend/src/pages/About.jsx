@@ -31,7 +31,7 @@ export default function About() {
 
       <article className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
         {/* image first on mobile, right column on desktop */}
-        <div className="order-1 lg:order-2 rounded-md overflow-hidden aspect-[4/5] max-h-[560px] w-full bg-charcoal-lighter">
+<div className="order-1 lg:order-2 rounded-md overflow-hidden w-full h-[65vh] sm:h-[75vh] lg:h-[85vh] lg:sticky lg:top-28 bg-charcoal-lighter">
           {studio?.aboutImageUrl ? (
             <img
               src={mediaUrl(studio.aboutImageUrl)}
